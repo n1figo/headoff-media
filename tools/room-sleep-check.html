@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>원룸·기숙사 수면 방해 1분 진단기 | 머리 좀 꺼주세요 (headoff.log)</title>
+<meta name="description" content="내 방에서 잠을 깨우는 1순위 방해 요인(커튼 틈새 빛·소음·취침 패턴)을 1분 만에 진단하고 5단계 환경 체크리스트를 받아 보세요." />
+<style>
+  :root{--bg:#0b1020;--card:#131c35;--card2:#1a2544;--bd:#283761;--txt:#eef2ff;--mut:#9aa8ce;--acc:#6c8cff;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;background:radial-gradient(circle at top,#192750 0%,var(--bg) 60%);color:var(--txt);min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ok);background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.32);padding:5px 12px;border-radius:999px;text-decoration:none}
+  h1{margin:14px 0 8px;font-size:26px;line-height:1.28;letter-spacing:-.02em}
+  .sub{margin:0 0 22px;font-size:14px;color:var(--mut);line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px}
+  .q{margin-bottom:18px}
+  .q-title{font-size:15px;font-weight:700;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+  .opt{background:var(--card2);border:1px solid var(--bd);color:var(--txt);padding:11px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+  .opt.on{background:rgba(108,140,255,.22);border-color:var(--acc);color:#fff}
+  .btn{display:inline-block;background:linear-gradient(135deg,#3b5bdb,#5c7cfa);color:#fff;border:none;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;cursor:pointer}
+  .btn.ghost{background:var(--card2);border:1px solid var(--bd);font-size:14px;margin-left:8px}
+  .res-box{background:var(--card2);border:1px solid var(--ok);border-radius:16px;padding:20px;margin-top:16px}
+  .res-box h2{margin:0 0 10px;font-size:18px;color:var(--ok)}
+  .chk{list-style:none;padding:0;margin:0 0 16px}
+  .chk li{padding:8px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+  .chk li:last-child{border-bottom:none}
+  footer{margin-top:24px;font-size:12px;color:var(--mut);text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./index.html">🏠 headoff.log · 무료 수면 진단</a>
+  <h1>원룸·기숙사 수면 방해 1분 진단기</h1>
+  <p class="sub">방 구조와 생활 패턴 3가지만 고르면, 돈 안 드는 0원 세팅부터 우선순위를 바로 정리해 드립니다.</p>
+
+  <div class="card">
+    <div class="q">
+      <div class="q-title">1. 자는 공간에서 가장 먼저 거슬리는 빛은?</div>
+      <div class="opts">
+        <button class="opt on" onclick="pick(this,'light','morning')">☀️ 아침 햇빛·커튼 틈새</button>
+        <button class="opt" onclick="pick(this,'light','roommate')">💡 룸메 스탠드·형광등</button>
+        <button class="opt" onclick="pick(this,'light','led')">🔵 가로등·공유기 LED</button>
+        <button class="opt" onclick="pick(this,'light','none')">🌑 빛은 거의 없음</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-title">2. 소음 때문에 잠이 깨거나 거슬리나요?</div>
+      <div class="opts">
+        <button class="opt on" onclick="pick(this,'noise','hall')">🚪 복도·옆방 생활소음</button>
+        <button class="opt" onclick="pick(this,'noise','snore')">😴 룸메·동거인 코골이</button>
+        <button class="opt" onclick="pick(this,'noise','traffic')">🛵 새벽 배달·차 소리</button>
+        <button class="opt" onclick="pick(this,'noise','quiet')">🤫 소음은 괜찮음</button>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="q-title">3. 주로 자는 시간대·상황은?</div>
+      <div class="opts">
+        <button class="opt on" onclick="pick(this,'shift','day')">🌅 야간·교대근무 (아침 취침)</button>
+        <button class="opt" onclick="pick(this,'shift','late')">🌃 자취·야근 (새벽 1~3시 취침)</button>
+        <button class="opt" onclick="pick(this,'shift','nap')">✈️ 낮잠·기숙사·장거리 이동</button>
+      </div>
+    </div>
+
+    <button class="btn" onclick="diagnose()">내 원룸 맞춤 체크리스트 보기</button>
+
+    <div id="out" class="res-box"></div>
+  </div>
+
+  <footer>
+    ※ 생활 환경 점검용 참고 가이드이며 의학적 진단·치료를 대체하지 않습니다.<br/>
+    © headoff.log · <a href="https://litt.ly/headoff.log" style="color:var(--acc)">litt.ly/headoff.log</a>
+  </footer>
+</div>
+
+<script>
+const st = { light: 'morning', noise: 'hall', shift: 'day' };
+function pick(btn, key, val) {
+  btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  st[key] = val;
+  diagnose();
+}
+function diagnose() {
+  const list = [];
+  if (st.light === 'morning') {
+    list.push('✅ <strong>[0원]</strong> 베개를 창문 직사 방향에서 발치 쪽으로 180° 옮기기');
+    list.push('✅ <strong>[틈새 차단]</strong> 커튼 상단·양옆 틈새는 압축봉/집게로 밀착, 못 박기 금지 원룸은 코 옆 막히는 3D 입체 안대 활용');
+  } else if (st.light === 'roommate') {
+    list.push('✅ <strong>[눈 주변 차단]</strong> 방 전체 불을 못 끌 때는 눈 압박 없는 3D 입체 안대로 10초 독립 암실 확보');
+  } else if (st.light === 'led') {
+    list.push('✅ <strong>[500원]</strong> 공유기·멀티탭·에어컨 대기 LED를 검은 절연테이프로 1분 마감');
+  } else {
+    list.push('✅ <strong>[유지]</strong> 빛 차단은 양호 — 취침 1시간 전 천장등 대신 간접등만 켜기');
+  }
+  if (st.noise !== 'quiet') {
+    list.push('✅ <strong>[소음 편차 완화]</strong> 갑작스러운 변동 소음은 저자극 폼 귀마개 + 일정한 백색소음(약 40dB) 조합이 효과적');
+  } else {
+    list.push('✅ <strong>[알림 차단]</strong> 폰은 팔이 안 닿는 곳에 엎어 두고 방해금지 예약 고정');
+  }
+  if (st.shift === 'day') {
+    list.push('✅ <strong>[교대근무 핵심]</strong> 퇴근길 강한 아침 햇빛을 선글라스로 줄이고, 90분 사이클(4~5주기) 맞춰 기상 알람 설정');
+  } else if (st.shift === 'nap') {
+    list.push('✅ <strong>[낮잠·이동 핵심]</strong> 20분 파워냅 타이머 + 휴대용 3D 입체 안대로 눈꺼풀 빛 자극 차단');
+  } else {
+    list.push('✅ <strong>[새벽 기상 방지]</strong> 새벽에 눈 떠져도 절대 시계·폰 화면을 보지 않기');
+  }
+  document.getElementById('out').innerHTML = `
+    <h2>🌙 진단 결과: 오늘 밤 바로 바꿀 5단계 체크리스트</h2>
+    <ul class="chk">${list.map(x => `<li>${x}</li>`).join('')}</ul>
+    <a class="btn" href="https://smartstore.naver.com/transtree/products/13881464838?nt_source=free_tool&nt_medium=room_diag" target="_blank" rel="noopener">낮잠 빛가림 3D 입체 수면안대 보기 →</a>
+    <a class="btn ghost" href="./sleep-cycle-calculator.html">90분 알람 계산기</a>
+  `;
+}
+diagnose();
+</script>
+</body>
+</html>
